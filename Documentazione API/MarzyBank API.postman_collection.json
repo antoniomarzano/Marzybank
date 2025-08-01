@@ -1,0 +1,5266 @@
+{
+	"info": {
+		"_postman_id": "9f60398f-b8e9-43e2-b36e-02982d22de58",
+		"name": "MarzyBank API",
+		"description": "Collezione di API di una web app di un servizio bancario per la gestione dei conti correnti, sia lato cliente sia lato admin",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43475038"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Login Admin",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/admin/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"admin",
+								"login"
+							]
+						},
+						"description": "Richiesta POST per ottenere token JWT per l'accesso lato admin tramite inserimento di username e password.\n\n> Login avvenuto con successo _HTTP 200 OK_  \nCredenziali non valide _HTTP 401 Unauthorized_  \nAdmin non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nel login _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Login effettuato con successo",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/admin/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"admin",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "191"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"bf-ip648n8i5oLiiHbFyBxpVIJjETw\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 08:47:35 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzNjkyNDU1LCJleHAiOjE3NTM2OTYwNTV9.-Yc2fYlkkGGRQqVTMIUfoYuNq0de5WAn7O6DoWXDWs8\",\n    \"id\": 1,\n    \"role\": \"admin\"\n}"
+						},
+						{
+							"name": "Credenziali non valide",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin124\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/admin/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"admin",
+										"login"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "36"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"24-LpEcfla4AKQD1zSsMxVf5/81ZqY\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 08:52:57 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Credenziali non valide\"\n}"
+						},
+						{
+							"name": "Admin non trovato",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"username\": \"admine\",\r\n  \"password\": \"admin123\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/admin/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"admin",
+										"login"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "31"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1f-Gnx62RrFWFd9zz+F/PdcWN6K6nc\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 08:54:00 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Admin non trovato\"\n}"
+						},
+						{
+							"name": "Validazione Input Fallita",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin12\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/admin/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"admin",
+										"login"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "137"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"89-PKGPnFEet4vPiJmOYApai/+7grM\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 08:48:39 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"admin12\",\n            \"msg\": \"La password deve contenere almeno 8 caratteri\",\n            \"path\": \"password\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Login Cliente",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"verofiore@mail.it\",\r\n  \"password\": \"Pass000\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Richiesta POST per ottenere token JWT per l'accesso lato cliente tramite inserimento di email e password.\n\n> Login avvenuto con successo _HTTP 200 OK_  \nCredenziali non valide _HTTP 401 Unauthorized_  \nCliente non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nel login _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Login effettuato con successo",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"mario.rossi@example.com\",\r\n  \"password\": \"Pass123\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "196"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"c4-+5Jru8DzTF1t/csaJvMkpfhpTX0\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:14:02 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImNsaWVudGUiLCJpYXQiOjE3NTM2OTQwNDIsImV4cCI6MTc1MzY5NzY0Mn0.buiNf2ivnxuhc9yETtYepZcGlPp_x4ytgIGoiHnwDQE\",\n    \"id\": 1,\n    \"role\": \"cliente\"\n}"
+						},
+						{
+							"name": "Credenziali non valide",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"mario.rossi@example.com\",\r\n  \"password\": \"Pass124\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "36"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"24-LpEcfla4AKQD1zSsMxVf5/81ZqY\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:14:46 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Credenziali non valide\"\n}"
+						},
+						{
+							"name": "Cliente non trovato",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"mario.rossi@example.it\",\r\n  \"password\": \"Pass123\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-PHGFMxztwqSaJbEFXx2U2i08QJs\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:16:04 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente non trovato\"\n}"
+						},
+						{
+							"name": "Validazione Input Fallita",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"mario.rossi@example\",\r\n  \"password\": \"Pass123\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/login",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"login"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "123"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"7b-Gcc3wKQsLq0L0jXCIM0LsbHJ8FY\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:15:20 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"mario.rossi@example\",\n            \"msg\": \"L'email non è valida\",\n            \"path\": \"email\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Registrazione Cliente",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nome\": \"Veronica\",\r\n  \"cognome\": \"Fiore\",\r\n  \"dataNascita\": \"2007-05-10\",\r\n  \"sesso\": \"F\",\r\n  \"indirizzo\": \"Via Adige 44, 73052, Parabita, LE\",\r\n  \"telefono\": \"1234567890\",\r\n  \"email\": \"verofiore@mail.it\",\r\n  \"password\": \"Pass000\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Richiesta POST per la registrazione di un nuovo cliente e la creazione di un conto associato con importo iniziale uguale a 0,00, tramite il passaggio nel body di tutti i campi obbligatori (nome, cognome, dataNascita in formato YYYY-MM-DD, sesso \\[M o F\\], indirizzo \\[via, cap, comune, provincia\\], telefono \\[10 numeri\\], email (unicità obbligatoria) e password \\[min. 7 caratteri di cui almeno una maiuscola e un numero\\].\n\nLa registrazione avviene se la validazione del body ha successo.\n\n> Registrazione completata e conto creato _HTTP 201 Created_  \nEmail già registrata _HTTP 400 Bad Request_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nella registrazione _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Registrazione Cliente avvenuta con successo",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Veronica\",\r\n  \"cognome\": \"Fiore\",\r\n  \"dataNascita\": \"2007-05-10\",\r\n  \"sesso\": \"F\",\r\n  \"indirizzo\": \"Via Adige 44, 73052, Parabita, LE\",\r\n  \"telefono\": \"1234567890\",\r\n  \"email\": \"verofiore@mail.it\",\r\n  \"password\": \"Pass000\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/register",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "53"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"35-8NpO7ZnCP5f8KFV4qXcBXJVcA/w\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:20:36 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Registrazione completata e conto creato\"\n}"
+						},
+						{
+							"name": "Cliente già registrato",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Veronica\",\r\n  \"cognome\": \"Fiore\",\r\n  \"dataNascita\": \"2007-05-10\",\r\n  \"sesso\": \"F\",\r\n  \"indirizzo\": \"Via Adige 44, 73052, Parabita, LE\",\r\n  \"telefono\": \"1234567890\",\r\n  \"email\": \"verofiore@mail.it\",\r\n  \"password\": \"Pass000\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/register",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "35"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"23-xzys7ggUV5W4XqjibCMPYnOftYc\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:39:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Email già registrata\"\n}"
+						},
+						{
+							"name": "Validazione Input Fallita",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Mirko\",\r\n  \"cognome\": \"Fiore\",\r\n  \"dataNascita\": \"1999-05-11\",\r\n  \"sesso\": \"M\",\r\n  \"indirizzo\": \"Via Adige 44\",\r\n  \"telefono\": \"3334455666\",\r\n  \"email\": \"mirkofiore@mail.it\",\r\n  \"password\": \"Password\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/auth/register",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"auth",
+										"register"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "278"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"116-ZdYfYzeu5YLM6kZhopfHOaHMuYM\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 09:47:22 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"Via Adige 44\",\n            \"msg\": \"L'indirizzo non è valido\",\n            \"path\": \"indirizzo\",\n            \"location\": \"body\"\n        },\n        {\n            \"type\": \"field\",\n            \"value\": \"Password\",\n            \"msg\": \"La password deve contenere almeno una maiuscola, una minuscola e un numero\",\n            \"path\": \"password\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoint API per l'autenticazione di admin e cliente e per la registrazione di un nuovo cliente"
+		},
+		{
+			"name": "Cliente",
+			"item": [
+				{
+					"name": "Saldo Conto Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImNsaWVudGUiLCJpYXQiOjE3NTM3MTM1NDEsImV4cCI6MTc1MzcxNzE0MX0.Pjm8uccicU1O0aoEB9RO8Nc4eU3TKAE3rSptUzNi8rw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/client/saldo",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"saldo"
+							]
+						},
+						"description": "Richiesta GET per la restituzione di ID e saldo conto del cliente, previa verifica della validità del Bearer Token JWT\n\n> Recupero saldo con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nConto non trovato _HTTP 404 Not Found_  \nErrore nel recupero saldo _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero saldo con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/saldo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"saldo"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "32"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"20-hdG8FTgc0sfqR9G5uFYz8+eACb8\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 14:42:16 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1000001,\n    \"saldo\": \"1990,00\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/saldo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"saldo"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 14:46:13 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Andamento Saldo Conto Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImNsaWVudGUiLCJpYXQiOjE3NTM3MTM1NDEsImV4cCI6MTc1MzcxNzE0MX0.Pjm8uccicU1O0aoEB9RO8Nc4eU3TKAE3rSptUzNi8rw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/client/graficosaldo?periodo=7g",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"graficosaldo"
+							],
+							"query": [
+								{
+									"key": "periodo",
+									"value": "7g"
+								}
+							]
+						},
+						"description": "Richiesta GET per la restituzione dell'andamento del conto del cliente in un determinato periodo di tempo passato come parametro (7g,1m,3m,6m e 1a), previa verifica della validità del Bearer Token JWT\n\n> Recupero andamento saldo conto con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nConto non trovato _HTTP 404 Not Found_  \nErrore nel recupero andamento _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero andamento saldo con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/graficosaldo?periodo=7g",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"graficosaldo"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "7g"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "321"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"141-Mc60G4tEahTql11FzQqv5duvGFI\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 15:10:01 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"data\": \"21/07/2025\",\n        \"saldo\": \"2500.00\"\n    },\n    {\n        \"data\": \"22/07/2025\",\n        \"saldo\": \"2500.00\"\n    },\n    {\n        \"data\": \"23/07/2025\",\n        \"saldo\": \"2490.00\"\n    },\n    {\n        \"data\": \"24/07/2025\",\n        \"saldo\": \"2490.00\"\n    },\n    {\n        \"data\": \"25/07/2025\",\n        \"saldo\": \"2490.00\"\n    },\n    {\n        \"data\": \"26/07/2025\",\n        \"saldo\": \"2490.00\"\n    },\n    {\n        \"data\": \"27/07/2025\",\n        \"saldo\": \"2490.00\"\n    },\n    {\n        \"data\": \"28/07/2025\",\n        \"saldo\": \"1990.00\"\n    }\n]"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/graficosaldo?periodo=7g",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"graficosaldo"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "7g"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 15:26:02 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Totale Entrate/Uscite Conto Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImNsaWVudGUiLCJpYXQiOjE3NTM3MTM1NDEsImV4cCI6MTc1MzcxNzE0MX0.Pjm8uccicU1O0aoEB9RO8Nc4eU3TKAE3rSptUzNi8rw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/client/graficototale?periodo=7g",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"graficototale"
+							],
+							"query": [
+								{
+									"key": "periodo",
+									"value": "7g"
+								}
+							]
+						},
+						"description": "Richiesta GET per la restituzione del totale delle entrate e delle uscite del conto del cliente in un determinato periodo di tempo passato come parametro (7g,1m,3m,6m e 1a), previa verifica della validità del Bearer Token JWT\n\n> Recupero totale entrate/uscite conto con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nConto non trovato _HTTP 404 Not Found_  \nErrore nel calcolo totale entrate e uscite _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Totale entrate/uscite con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/graficototale?periodo=7g",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"graficototale"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "7g"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "50"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"32-tw4zVsl9QQj8kkcH6LMqDHgB97U\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 15:29:52 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"totaleEntrate\": \"400.00\",\n    \"totaleUscite\": \"710.00\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/graficototale?periodo=7g",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"graficototale"
+									],
+									"query": [
+										{
+											"key": "periodo",
+											"value": "7g"
+										}
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 15:38:00 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Transazioni Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImNsaWVudGUiLCJpYXQiOjE3NTM3MTgxNzksImV4cCI6MTc1MzcyMTc3OX0.pWoQm-zzYwRFgA_Z3t3LwQB8kpyoDt0Leuxb1YeMRZw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/client/transazioni",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"transazioni"
+							]
+						},
+						"description": "Richiesta GET per la restituzione delle transazioni effettuate sul conto del cliente dalla più recente, previa verifica della validità del Bearer Token JWT\n\n> Recupero transazioni con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nConto non trovato _HTTP 404 Not Found_  \nErrore nel recupero transazioni _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Transazioni Cliente con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"transazioni"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "5191"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1447-tVlFMWca2CSWaJDwbbRDFZKpEqU\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 15:57:59 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 50,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-500.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-28T08:09:42.523Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 49,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-10.00\",\n        \"causale\": \"Abbonamento\",\n        \"data\": \"2025-07-23T09:46:53.632Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Spotify\"\n    },\n    {\n        \"id\": 43,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-21T17:16:14.717Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 42,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-21T17:05:32.179Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 41,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-21T16:02:43.373Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 40,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-21T09:40:13.666Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 39,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-21T09:39:52.216Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 35,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"300.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-18T10:19:53.063Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 33,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-16T15:15:39.311Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 30,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-16T08:27:51.691Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 29,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-16T08:27:28.189Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 28,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-200.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-15T16:34:54.448Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 25,\n        \"tipo\": \"BONIFICO IN USCITA\",\n        \"importo\": \"-500.00\",\n        \"causale\": \"Conto Meccanico\",\n        \"data\": \"2025-07-14T08:29:46.026Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Officina Marzano\"\n    },\n    {\n        \"id\": 24,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-13T14:57:28.915Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 23,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-13T14:27:24.426Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 22,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Acquisto online\",\n        \"data\": \"2025-07-13T14:13:52.876Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Amazon\"\n    },\n    {\n        \"id\": 21,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo Cassa\",\n        \"data\": \"2025-07-13T14:05:55.581Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 20,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo Cassa\",\n        \"data\": \"2025-07-13T14:04:52.679Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\"\n    },\n    {\n        \"id\": 19,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"400.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-13T08:50:36.520Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 15,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-250.00\",\n        \"causale\": \"Acquisto Elettrodomestico\",\n        \"data\": \"2025-07-07T08:58:40.316Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Euronics\"\n    },\n    {\n        \"id\": 14,\n        \"tipo\": \"BONIFICO IN ENTRATA\",\n        \"importo\": \"1000.00\",\n        \"causale\": \"Rimborso spese\",\n        \"data\": \"2025-07-07T08:57:37.540Z\",\n        \"mittente\": \"Michele Bianchi\",\n        \"destinatario\": null\n    },\n    {\n        \"id\": 13,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"57.99\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-03T16:58:24.070Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 12,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-7.99\",\n        \"causale\": \"Rinnovo Offerta Cellullare\",\n        \"data\": \"2025-07-03T16:53:48.019Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Fastweb Spa\"\n    },\n    {\n        \"id\": 11,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-130.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-03T16:48:45.248Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 10,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-150.00\",\n        \"causale\": \"Bolletta Luce Giugno 2025\",\n        \"data\": \"2025-07-03T16:45:32.437Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Enel Energia\"\n    },\n    {\n        \"id\": 9,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-20.00\",\n        \"causale\": \"Abbonamento Prime\",\n        \"data\": \"2025-07-03T16:43:00.355Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Amazon\"\n    },\n    {\n        \"id\": 8,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"300.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-03T14:39:13.517Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 7,\n        \"tipo\": \"BONIFICO IN USCITA\",\n        \"importo\": \"-110.00\",\n        \"causale\": \"Saldo fattura n.100\",\n        \"data\": \"2025-07-02T10:38:57.830Z\",\n        \"mittente\": null,\n        \"destinatario\": \"EdilFerri SRL\"\n    },\n    {\n        \"id\": 6,\n        \"tipo\": \"BONIFICO IN ENTRATA\",\n        \"importo\": \"1200.00\",\n        \"causale\": \"Stipendio Giugno 2025\",\n        \"data\": \"2025-07-02T10:20:50.453Z\",\n        \"mittente\": \"Malfrozzi SRL\",\n        \"destinatario\": null\n    },\n    {\n        \"id\": 5,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-40.00\",\n        \"causale\": \"Conto Pizzeria\",\n        \"data\": \"2025-07-02T10:19:30.204Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Pizzeria Bella Napoli\"\n    },\n    {\n        \"id\": 4,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-60.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-02T10:08:03.802Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 3,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"150.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-02T10:07:27.134Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 2,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-40.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-01T15:40:06.183Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    },\n    {\n        \"id\": 1,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-06-23T16:38:42.402Z\",\n        \"mittente\": null,\n        \"destinatario\": null\n    }\n]"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 28 Jul 2025 15:57:01 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Profilo Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsInJvbGUiOiJjbGllbnRlIiwiaWF0IjoxNzUzNzc2OTAzLCJleHAiOjE3NTM3ODA1MDN9.EG2ydGV-G_xNMCQzmDV3D1d3TtF9wu_IodCzYOfaDe0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/client/profilo",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"profilo"
+							]
+						},
+						"description": "Richiesta GET per la restituzione dei dati del profilo del cliente esclusa la password, previa verifica della validità del Bearer Token JWT\n\n> Recupero info profilo con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nCliente non trovato _HTTP 404 Not Found_  \nErrore nel recupero profilo _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero info profilo con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "262"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"106-esItPC1NaS4/w2MBph5Zcbjo530\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:40:31 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 21,\n    \"nome\": \"Veronica\",\n    \"cognome\": \"Fiore\",\n    \"dataNascita\": \"2007-05-10\",\n    \"sesso\": \"F\",\n    \"indirizzo\": \"Via Adige 44, 73052, Parabita, LE\",\n    \"telefono\": \"1234567890\",\n    \"email\": \"verofiore@mail.it\",\n    \"createdAt\": \"2025-07-28T09:20:36.575Z\",\n    \"updatedAt\": \"2025-07-28T09:20:36.575Z\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:46:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Nuova Transazione Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsInJvbGUiOiJjbGllbnRlIiwiaWF0IjoxNzUzNzc2OTAzLCJleHAiOjE3NTM3ODA1MDN9.EG2ydGV-G_xNMCQzmDV3D1d3TtF9wu_IodCzYOfaDe0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"tipo\": \"versamento\",\r\n  \"importo\": \"100.00\",\r\n  \"causale\": \"Versamento\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/client/transazione",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"transazione"
+							]
+						},
+						"description": "Richiesta POST per la creazione di una nuova transazione sul conto del cliente tramite il passaggio nel body dei campi obbligatori (tipo \\[versamento, prelievo, bonifico in entrata, bonifico in uscita, pagamento elettronico\\],importo e casuale.\n\nIn caso di tipo bonifico in entrata, è richiesto anche il campo mittente, mentre in caso di tipo bonifico in uscita o pagamento elettronico, è richiesto anche il campo destinatario.\n\nInoltre non viene permessa la creazione della transazione se comporta saldo del conto negativo.\n\nLa creazione della transazione avviene previa verifica della validità del Bearer Token JWT e validazione del body.\n\n> Registrazione transazione con successo _HTTP 201 Created_  \nSaldo insufficente _HTTP 400 Bad Request_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nConto non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nella creazione transazione _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Transazione registrata con successo",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"tipo\": \"versamento\",\r\n  \"importo\": \"100.00\",\r\n  \"causale\": \"Versamento\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/transazione",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"transazione"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "53"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"35-LZ9N2NR9KdmoO4evNR6+FHpuLOI\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:17:39 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Transazione registrata\",\n    \"saldo\": \"100.00\"\n}"
+						},
+						{
+							"name": "Saldo insufficiente",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"tipo\": \"prelievo\",\r\n  \"importo\": \"100.00\",\r\n  \"causale\": \"Prelievo contanti\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/transazione",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"transazione"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-F+9FNKcltLl5eyyVfQIjfUFR0Vo\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:15:29 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Saldo insufficiente\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"tipo\": \"prelievo\",\r\n  \"importo\": \"100.00\",\r\n  \"causale\": \"Prelievo contanti\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/transazione",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"transazione"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 07:51:26 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"tipo\": \"versa\",\r\n  \"importo\": \"100.00\",\r\n  \"causale\": \"Prelievo contanti\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/transazione",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"transazione"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "123"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"7b-jQiG5SWR9ixgPO3qpFrCZP2zXaI\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:16:53 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"versa\",\n            \"msg\": \"Il tipo di transazione non è valido\",\n            \"path\": \"tipo\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Modifica Profilo Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsInJvbGUiOiJjbGllbnRlIiwiaWF0IjoxNzUzNzc2OTAzLCJleHAiOjE3NTM3ODA1MDN9.EG2ydGV-G_xNMCQzmDV3D1d3TtF9wu_IodCzYOfaDe0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"telefono\" : \"3330011222\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/client/profilo",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"profilo"
+							]
+						},
+						"description": "Richiesta PUT per la modifica dei dati anagrafici del cliente tramite passaggio nel body dei campi da modificare esclusi email e password.  \nLa modifica avviene previa verifica della validità del Bearer Token JWT e validazione del body.\n\n> Modifica profilo con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nCliente non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nell'aggiornamneto del profilo _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Modifica profilo con successo",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"telefono\" : \"3330011222\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "379"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"17b-MT4uf8oZGuyneLW48bQDYucHsQ8\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:53:23 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Profilo aggiornato\",\n    \"cliente\": {\n        \"id\": 21,\n        \"nome\": \"Veronica\",\n        \"cognome\": \"Fiore\",\n        \"dataNascita\": \"2007-05-10\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Via Adige 44, 73052, Parabita, LE\",\n        \"telefono\": \"3330011222\",\n        \"email\": \"verofiore@mail.it\",\n        \"password\": \"$2b$10$B3dyghY6QoWKFvmnZLyGXOfgVA/Mjj1gQv2iQwwq6CgQPab5fcMBa\",\n        \"createdAt\": \"2025-07-28T09:20:36.575Z\",\n        \"updatedAt\": \"2025-07-29T08:53:23.709Z\"\n    }\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"telefono\" : \"333001122\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:52:54 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"telefono\" : \"333001122\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "130"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"82-7TBl//SK1B6Tj3b95nlSSzLxcHs\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 08:52:22 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"333001122\",\n            \"msg\": \"Il telefono deve contenere 10 numeri\",\n            \"path\": \"telefono\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Modifica Password Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjEsInJvbGUiOiJjbGllbnRlIiwiaWF0IjoxNzUzNzgwNTkyLCJleHAiOjE3NTM3ODQxOTJ9.qapoiGGB9nidkx3pSqwpdOWyHq0bhMhP_nl1pF_JnRA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"vecchiaPassword\": \"Pass000\",\r\n    \"nuovaPassword\": \"Pass111\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/client/profilo/password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"client",
+								"profilo",
+								"password"
+							]
+						},
+						"description": "Richiesta PUT per la modifica della password del cliente tramite passaggio nel body dei campi vecchiaPassword e nuovaPassword.  \nLe due password non possono essere uguali.  \nLa modifica avviene previa verifica della validità del Bearer Token JWT e validazione del body.\n\n> Modifica password con successo _HTTP 200 OK_  \nVecchia e nuova password uguali _HTTP 400 Bad Request_  \nVecchia password non corrispondente _HTTP 401 Unauthorized_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nCliente non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nell'aggiornamneto della password _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Password aggiornata con successo",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vecchiaPassword\": \"Pass000\",\r\n    \"nuovaPassword\": \"Pass111\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo/password",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo",
+										"password"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "46"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2e-MYRj/FxNyDyyBZYDVro61E4sitY\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 09:21:07 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Password aggiornata con successo\"\n}"
+						},
+						{
+							"name": "Vecchia e nuova password uguali",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vecchiaPassword\": \"Pass000\",\r\n    \"nuovaPassword\": \"Pass000\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo/password",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo",
+										"password"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "72"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"48-J8z91WvWaYL4e7XiqISFCxZ/Wzs\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 09:18:19 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Vecchia password e nuova password devono essere differenti\"\n}"
+						},
+						{
+							"name": "Vecchia password non corretta",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vecchiaPassword\": \"Pass001\",\r\n    \"nuovaPassword\": \"Pass0001\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo/password",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo",
+										"password"
+									]
+								}
+							},
+							"status": "Unauthorized",
+							"code": 401,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "43"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"2b-80jD7yxQYJMqH79PMcivtuQO9Yg\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 09:17:41 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Vecchia password non corretta\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vecchiaPassword\": \"Pass000\",\r\n    \"nuovaPassword\": \"Pass0001\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo/password",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo",
+										"password"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 09:15:30 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"vecchiaPassword\": \"Pass00\",\r\n    \"nuovaPassword\": \"Pass0001\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/client/profilo/password",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"client",
+										"profilo",
+										"password"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "172"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"ac-+6I5JhPqcOgC+OItH6obiEASgiI\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 09:17:03 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"Pass00\",\n            \"msg\": \"La password deve contenere almeno una maiuscola, una minuscola e un numero\",\n            \"path\": \"vecchiaPassword\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoint API per la gestione delle operazioni lato cliente"
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Metriche Bancarie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODAwMzYzLCJleHAiOjE3NTM4MDM5NjN9.7HLa-uMaqZTmP8oo54Jc3t5BPv9L9j0wrRzXC125Zd4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/metriche",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"metriche"
+							]
+						},
+						"description": "Richiesta GET per la restituzione delle metriche bancarie (numero di clienti, conti e transazioni totali), previa verifica di validità del Bearer Token JWT\n\n> Recupero metriche con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nErrore recupero delle metriche _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Metriche con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/metriche",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"metriche"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "60"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"3c-LTQyYzbqnhyEs2wLBib3haZ5bVQ\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 14:48:40 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"numeroClienti\": 13,\n    \"numeroConti\": 13,\n    \"numeroTransazioni\": 54\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/metriche",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"metriche"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 14:52:29 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Elenco Clienti",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODAwMzYzLCJleHAiOjE3NTM4MDM5NjN9.7HLa-uMaqZTmP8oo54Jc3t5BPv9L9j0wrRzXC125Zd4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/clienti",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"clienti"
+							]
+						},
+						"description": "Richiesta GET per la restituzione di tutti i clienti e rispettive informazioni, previa verifica di validità del Bearer Token JWT\n\n> Recupero elenco clienti con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nErrore recupero dei clienti _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Elenco Clienti con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "4383"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"111f-oPAXXmLhH2znNGJiJ4ItLi6gqws\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:01:34 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"nome\": \"Mario\",\n        \"cognome\": \"Rossi\",\n        \"dataNascita\": \"1990-05-10\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Milano 11, 00100, Roma, RM\",\n        \"telefono\": \"3330011222\",\n        \"email\": \"mario.rossi@example.com\",\n        \"password\": \"$2b$10$C5lZ2K0s0i7MJjE/a/n5W.vwE1AF.aijck9PDXYLrRYPsmz1s5wd.\",\n        \"createdAt\": \"2025-06-23T16:30:42.125Z\",\n        \"updatedAt\": \"2025-07-21T15:56:05.596Z\"\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"Luca\",\n        \"cognome\": \"Verdi\",\n        \"dataNascita\": \"1995-05-11\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Della Repubblica 5, 10121, Torino, TO\",\n        \"telefono\": \"1234567890\",\n        \"email\": \"luca.verdi@mail.it\",\n        \"password\": \"$2b$10$TY/hW9EFlwkRsvPObvEjUuXXGPe8pTOhdiHMFWhDGvrMbLtbKPgAS\",\n        \"createdAt\": \"2025-06-25T15:23:59.580Z\",\n        \"updatedAt\": \"2025-07-09T08:30:01.815Z\"\n    },\n    {\n        \"id\": 5,\n        \"nome\": \"Marco\",\n        \"cognome\": \"Neri\",\n        \"dataNascita\": \"1984-11-22\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Friuli 9, 73052, Parabita, LE\",\n        \"telefono\": \"3334445555\",\n        \"email\": \"marco.neri@libero.it\",\n        \"password\": \"$2b$10$9oXA6HHKoTtqRI1qLT3NXu3DM49rm0gJY/OBafsovQIPHBsKSkIRO\",\n        \"createdAt\": \"2025-07-09T09:11:54.189Z\",\n        \"updatedAt\": \"2025-07-21T08:36:03.651Z\"\n    },\n    {\n        \"id\": 6,\n        \"nome\": \"Anna Maria\",\n        \"cognome\": \"Bianchi\",\n        \"dataNascita\": \"1965-03-11\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Piazza Italia, 20019, Milano, MI\",\n        \"telefono\": \"3338888444\",\n        \"email\": \"anna.bianchi@gmail.com\",\n        \"password\": \"$2b$10$S7QdcBeGseMQ3HJEhT2WZedJtTnUutf09JBfWe903sBbSAy4hCFhu\",\n        \"createdAt\": \"2025-07-09T09:14:42.766Z\",\n        \"updatedAt\": \"2025-07-21T08:38:08.220Z\"\n    },\n    {\n        \"id\": 7,\n        \"nome\": \"Piero\",\n        \"cognome\": \"Grasso\",\n        \"dataNascita\": \"1970-01-01\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Italia 1, 00100, Roma, RM\",\n        \"telefono\": \"3334455777\",\n        \"email\": \"pierograsso@mail.it\",\n        \"password\": \"$2b$10$zQs4utvJjGv8JVRfxOrA7ucA2UFQUSCfraNz2reIvZUeV3OYOvwse\",\n        \"createdAt\": \"2025-07-13T15:02:07.043Z\",\n        \"updatedAt\": \"2025-07-13T15:02:07.043Z\"\n    },\n    {\n        \"id\": 8,\n        \"nome\": \"Laura\",\n        \"cognome\": \"Brunini\",\n        \"dataNascita\": \"2000-12-22\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Via Roma 22, 00100, Roma, RM\",\n        \"telefono\": \"3450099888\",\n        \"email\": \"laurabruni@virgilio.it\",\n        \"password\": \"$2b$10$g8WX6chUeW1rUG35c5DOcOJqTa5dBOVI03qvFdpr/wPA1/OmhfGBW\",\n        \"createdAt\": \"2025-07-13T15:05:31.121Z\",\n        \"updatedAt\": \"2025-07-13T15:06:41.830Z\"\n    },\n    {\n        \"id\": 9,\n        \"nome\": \"Ada\",\n        \"cognome\": \"Verdi\",\n        \"dataNascita\": \"1995-07-12\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Via Cavour 6, 00100, Roma, RM\",\n        \"telefono\": \"3330055566\",\n        \"email\": \"adaverdi@libero.it\",\n        \"password\": \"$2b$10$N0k.dbSUe0xNuauUvgypC.9PaqEEuUbR9w3.F3BNi/rRHNlQ01O.G\",\n        \"createdAt\": \"2025-07-14T08:21:48.766Z\",\n        \"updatedAt\": \"2025-07-14T14:27:48.488Z\"\n    },\n    {\n        \"id\": 10,\n        \"nome\": \"Rocco\",\n        \"cognome\": \"Rossellini\",\n        \"dataNascita\": \"1950-04-23\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Piazza Regina Margherita 33, 00100, Roma, RM\",\n        \"telefono\": \"3330001111\",\n        \"email\": \"roro1950@mail.it\",\n        \"password\": \"$2b$10$GXATcgXSiFbfCXXd51nl3Ok0qYq73DLUY.HDM7CiuyjhlI7tXFamy\",\n        \"createdAt\": \"2025-07-15T08:11:37.825Z\",\n        \"updatedAt\": \"2025-07-15T14:39:15.587Z\"\n    },\n    {\n        \"id\": 17,\n        \"nome\": \"Paola\",\n        \"cognome\": \"Antonaci\",\n        \"dataNascita\": \"1985-11-24\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Corso Magellano 10, 73052, Parabita, LE\",\n        \"telefono\": \"3281234567\",\n        \"email\": \"p.antonaci@libero.it\",\n        \"password\": \"$2b$10$BMyrM.D9Ul3A.Ah1V090de2IHdtfdZV7wkncv2bAPw8SirtESddwC\",\n        \"createdAt\": \"2025-07-18T15:52:31.985Z\",\n        \"updatedAt\": \"2025-07-22T15:05:01.521Z\"\n    },\n    {\n        \"id\": 18,\n        \"nome\": \"Antonio\",\n        \"cognome\": \"Felline\",\n        \"dataNascita\": \"1975-11-11\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Roma 1, 00100, Roma, RM\",\n        \"telefono\": \"3334455999\",\n        \"email\": \"anto.felline@libero.it\",\n        \"password\": \"$2b$10$BaR595icRZgtqiitfxiXUuGOO40XmqkTTMQYerW4P99lMYIb//sXG\",\n        \"createdAt\": \"2025-07-18T16:51:54.127Z\",\n        \"updatedAt\": \"2025-07-18T16:51:54.127Z\"\n    },\n    {\n        \"id\": 19,\n        \"nome\": \"Filippo\",\n        \"cognome\": \"Verdi\",\n        \"dataNascita\": \"2007-06-26\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Fiume 4, 73052, Parabita, LE\",\n        \"telefono\": \"3337770000\",\n        \"email\": \"f.verdi@mail.it\",\n        \"password\": \"$2b$10$i0dCsIBv/pwwQOhge.dqvOv6yyCgs3YRaLIrCt314XJ4iKrEEojQa\",\n        \"createdAt\": \"2025-07-21T16:41:08.977Z\",\n        \"updatedAt\": \"2025-07-21T16:41:08.977Z\"\n    },\n    {\n        \"id\": 20,\n        \"nome\": \"Marika\",\n        \"cognome\": \"Forti\",\n        \"dataNascita\": \"1990-09-10\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Via Cavour 8, 00100, Roma, RM\",\n        \"telefono\": \"3456789012\",\n        \"email\": \"m.forti@mail.it\",\n        \"password\": \"$2b$10$MVJfRdjCeTAhkccaG3YA5eFk.7SWC3Pi40.B5aOKw.HMwaIjBr7T.\",\n        \"createdAt\": \"2025-07-22T07:54:04.848Z\",\n        \"updatedAt\": \"2025-07-22T07:55:02.264Z\"\n    },\n    {\n        \"id\": 21,\n        \"nome\": \"Veronica\",\n        \"cognome\": \"Fiore\",\n        \"dataNascita\": \"2007-05-10\",\n        \"sesso\": \"F\",\n        \"indirizzo\": \"Via Adige 44, 73052, Parabita, LE\",\n        \"telefono\": \"3330011222\",\n        \"email\": \"verofiore@mail.it\",\n        \"password\": \"$2b$10$xaGFJ7Qlef1kF2vq7WELPuTLx/DSylA7SX.op3fcauCvV7xRyV67a\",\n        \"createdAt\": \"2025-07-28T09:20:36.575Z\",\n        \"updatedAt\": \"2025-07-29T09:21:07.203Z\"\n    }\n]"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:00:37 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Elenco Conti",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODAwMzYzLCJleHAiOjE3NTM4MDM5NjN9.7HLa-uMaqZTmP8oo54Jc3t5BPv9L9j0wrRzXC125Zd4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/conti",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"conti"
+							]
+						},
+						"description": "Richiesta GET per la restituzione di tutti i conti correnti dei clienti con incluso nome, cognome e email dei clienti stessi, previa verifica di validità del Bearer Token JWT\n\n> Recupero elenco conti con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nErrore recupero di conti _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Elenco Conti con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/conti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"conti"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "1973"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"7b5-e9O8lTuPEWlRZHgWm3rCyYNotcQ\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:14:03 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1000001,\n        \"saldo\": \"2200,00\",\n        \"dataCreazione\": \"2025-06-23T16:30:42.142Z\",\n        \"cliente\": {\n            \"nome\": \"Mario\",\n            \"cognome\": \"Rossi\",\n            \"email\": \"mario.rossi@example.com\"\n        }\n    },\n    {\n        \"id\": 1000002,\n        \"saldo\": \"600,00\",\n        \"dataCreazione\": \"2025-06-25T15:23:59.614Z\",\n        \"cliente\": {\n            \"nome\": \"Luca\",\n            \"cognome\": \"Verdi\",\n            \"email\": \"luca.verdi@mail.it\"\n        }\n    },\n    {\n        \"id\": 1000005,\n        \"saldo\": \"1000,00\",\n        \"dataCreazione\": \"2025-07-09T09:11:54.215Z\",\n        \"cliente\": {\n            \"nome\": \"Marco\",\n            \"cognome\": \"Neri\",\n            \"email\": \"marco.neri@libero.it\"\n        }\n    },\n    {\n        \"id\": 1000006,\n        \"saldo\": \"500,00\",\n        \"dataCreazione\": \"2025-07-09T09:14:42.776Z\",\n        \"cliente\": {\n            \"nome\": \"Anna Maria\",\n            \"cognome\": \"Bianchi\",\n            \"email\": \"anna.bianchi@gmail.com\"\n        }\n    },\n    {\n        \"id\": 1000007,\n        \"saldo\": \"300,00\",\n        \"dataCreazione\": \"2025-07-13T15:02:07.056Z\",\n        \"cliente\": {\n            \"nome\": \"Piero\",\n            \"cognome\": \"Grasso\",\n            \"email\": \"pierograsso@mail.it\"\n        }\n    },\n    {\n        \"id\": 1000008,\n        \"saldo\": \"1200,00\",\n        \"dataCreazione\": \"2025-07-13T15:05:31.131Z\",\n        \"cliente\": {\n            \"nome\": \"Laura\",\n            \"cognome\": \"Brunini\",\n            \"email\": \"laurabruni@virgilio.it\"\n        }\n    },\n    {\n        \"id\": 1000009,\n        \"saldo\": \"500,00\",\n        \"dataCreazione\": \"2025-07-14T08:21:48.801Z\",\n        \"cliente\": {\n            \"nome\": \"Ada\",\n            \"cognome\": \"Verdi\",\n            \"email\": \"adaverdi@libero.it\"\n        }\n    },\n    {\n        \"id\": 1000010,\n        \"saldo\": \"1000,00\",\n        \"dataCreazione\": \"2025-07-15T08:11:37.845Z\",\n        \"cliente\": {\n            \"nome\": \"Rocco\",\n            \"cognome\": \"Rossellini\",\n            \"email\": \"roro1950@mail.it\"\n        }\n    },\n    {\n        \"id\": 1000017,\n        \"saldo\": \"0,00\",\n        \"dataCreazione\": \"2025-07-18T15:52:32.008Z\",\n        \"cliente\": {\n            \"nome\": \"Paola\",\n            \"cognome\": \"Antonaci\",\n            \"email\": \"p.antonaci@libero.it\"\n        }\n    },\n    {\n        \"id\": 1000018,\n        \"saldo\": \"0,00\",\n        \"dataCreazione\": \"2025-07-18T16:51:54.155Z\",\n        \"cliente\": {\n            \"nome\": \"Antonio\",\n            \"cognome\": \"Felline\",\n            \"email\": \"anto.felline@libero.it\"\n        }\n    },\n    {\n        \"id\": 1000019,\n        \"saldo\": \"0,00\",\n        \"dataCreazione\": \"2025-07-21T16:41:09.002Z\",\n        \"cliente\": {\n            \"nome\": \"Filippo\",\n            \"cognome\": \"Verdi\",\n            \"email\": \"f.verdi@mail.it\"\n        }\n    },\n    {\n        \"id\": 1000020,\n        \"saldo\": \"150,00\",\n        \"dataCreazione\": \"2025-07-22T07:54:04.888Z\",\n        \"cliente\": {\n            \"nome\": \"Marika\",\n            \"cognome\": \"Forti\",\n            \"email\": \"m.forti@mail.it\"\n        }\n    },\n    {\n        \"id\": 1000021,\n        \"saldo\": \"100,00\",\n        \"dataCreazione\": \"2025-07-28T09:20:36.616Z\",\n        \"cliente\": {\n            \"nome\": \"Veronica\",\n            \"cognome\": \"Fiore\",\n            \"email\": \"verofiore@mail.it\"\n        }\n    }\n]"
+						},
+						{
+							"name": "Token non valido",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/conti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"conti"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:12:45 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Elenco Transazioni",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODYwODk3LCJleHAiOjE3NTM4NjQ0OTd9.Fsii1tSNCi989yzMEvn76Y-tShqxCYoxCVFmerU8Nz8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/transazioni",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"transazioni"
+							]
+						},
+						"description": "Richiesta GET per la restituzione di tutte le transazioni dalla più recente di tutti i clienti con inclusi id del conto e id, nome, cognome e email dei clienti stessi, previa verifica di validità del Bearer Token JWT\n\n> Recupero elenco transazioni con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nErrore recupero delle transazioni _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Elenco Transazioni con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "13906"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"3652-WJ2D8tcDj+TKAnaNiafBc+Ql/Uw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:21:08 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 57,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-29T08:17:39.303Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000021,\n            \"cliente\": {\n                \"id\": 21,\n                \"nome\": \"Veronica\",\n                \"cognome\": \"Fiore\",\n                \"email\": \"verofiore@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 56,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"10.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-29T07:44:58.055Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 55,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-29T07:38:48.287Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 54,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-50.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-28T16:18:37.771Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 53,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"50.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-28T16:17:52.647Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 52,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-28T16:16:53.714Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 51,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-28T16:15:19.615Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 50,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-500.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-28T08:09:42.523Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 49,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-10.00\",\n        \"causale\": \"Abbonamento\",\n        \"data\": \"2025-07-23T09:46:53.632Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Spotify\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 48,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-50.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-22T08:22:29.849Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000020,\n            \"cliente\": {\n                \"id\": 20,\n                \"nome\": \"Marika\",\n                \"cognome\": \"Forti\",\n                \"email\": \"m.forti@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 47,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-22T08:11:35.429Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000020,\n            \"cliente\": {\n                \"id\": 20,\n                \"nome\": \"Marika\",\n                \"cognome\": \"Forti\",\n                \"email\": \"m.forti@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 46,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-22T08:09:34.916Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000020,\n            \"cliente\": {\n                \"id\": 20,\n                \"nome\": \"Marika\",\n                \"cognome\": \"Forti\",\n                \"email\": \"m.forti@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 45,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-22T08:02:39.448Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000020,\n            \"cliente\": {\n                \"id\": 20,\n                \"nome\": \"Marika\",\n                \"cognome\": \"Forti\",\n                \"email\": \"m.forti@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 44,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-22T08:02:11.509Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000020,\n            \"cliente\": {\n                \"id\": 20,\n                \"nome\": \"Marika\",\n                \"cognome\": \"Forti\",\n                \"email\": \"m.forti@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 43,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-21T17:16:14.717Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 42,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-21T17:05:32.179Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 41,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-21T16:02:43.373Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 40,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-21T09:40:13.666Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 39,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-21T09:39:52.216Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 38,\n        \"tipo\": \"BONIFICO IN USCITA\",\n        \"importo\": \"-200.00\",\n        \"causale\": \"Saldo fattura n.100\",\n        \"data\": \"2025-07-21T09:31:21.410Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Idraulico Fossi\",\n        \"conto\": {\n            \"id\": 1000007,\n            \"cliente\": {\n                \"id\": 7,\n                \"nome\": \"Piero\",\n                \"cognome\": \"Grasso\",\n                \"email\": \"pierograsso@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 37,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"500.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-21T09:26:48.989Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000007,\n            \"cliente\": {\n                \"id\": 7,\n                \"nome\": \"Piero\",\n                \"cognome\": \"Grasso\",\n                \"email\": \"pierograsso@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 36,\n        \"tipo\": \"BONIFICO IN ENTRATA\",\n        \"importo\": \"1000.00\",\n        \"causale\": \"Stipendio\",\n        \"data\": \"2025-07-18T15:40:38.357Z\",\n        \"mittente\": \"Mario Consulting\",\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000005,\n            \"cliente\": {\n                \"id\": 5,\n                \"nome\": \"Marco\",\n                \"cognome\": \"Neri\",\n                \"email\": \"marco.neri@libero.it\"\n            }\n        }\n    },\n    {\n        \"id\": 35,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"300.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-18T10:19:53.063Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 34,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"500.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-16T15:17:08.215Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000006,\n            \"cliente\": {\n                \"id\": 6,\n                \"nome\": \"Anna Maria\",\n                \"cognome\": \"Bianchi\",\n                \"email\": \"anna.bianchi@gmail.com\"\n            }\n        }\n    },\n    {\n        \"id\": 33,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-16T15:15:39.311Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 32,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"1000.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-16T08:51:47.333Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000010,\n            \"cliente\": {\n                \"id\": 10,\n                \"nome\": \"Rocco\",\n                \"cognome\": \"Rossellini\",\n                \"email\": \"roro1950@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 31,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"600.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-16T08:50:03.525Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000002,\n            \"cliente\": {\n                \"id\": 2,\n                \"nome\": \"Luca\",\n                \"cognome\": \"Verdi\",\n                \"email\": \"luca.verdi@mail.it\"\n            }\n        }\n    },\n    {\n        \"id\": 30,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-16T08:27:51.691Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 29,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-16T08:27:28.189Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 28,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-200.00\",\n        \"causale\": \"Prelievo\",\n        \"data\": \"2025-07-15T16:34:54.448Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 27,\n        \"tipo\": \"BONIFICO IN ENTRATA\",\n        \"importo\": \"1200.00\",\n        \"causale\": \"Stipendio Giugno 2025\",\n        \"data\": \"2025-07-15T07:33:58.069Z\",\n        \"mittente\": \"Lidl Italia Srl\",\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000008,\n            \"cliente\": {\n                \"id\": 8,\n                \"nome\": \"Laura\",\n                \"cognome\": \"Brunini\",\n                \"email\": \"laurabruni@virgilio.it\"\n            }\n        }\n    },\n    {\n        \"id\": 26,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"500.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-14T09:14:14.272Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000009,\n            \"cliente\": {\n                \"id\": 9,\n                \"nome\": \"Ada\",\n                \"cognome\": \"Verdi\",\n                \"email\": \"adaverdi@libero.it\"\n            }\n        }\n    },\n    {\n        \"id\": 25,\n        \"tipo\": \"BONIFICO IN USCITA\",\n        \"importo\": \"-500.00\",\n        \"causale\": \"Conto Meccanico\",\n        \"data\": \"2025-07-14T08:29:46.026Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Officina Marzano\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 24,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-13T14:57:28.915Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 23,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"200.00\",\n        \"causale\": \"versamento\",\n        \"data\": \"2025-07-13T14:27:24.426Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 22,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Acquisto online\",\n        \"data\": \"2025-07-13T14:13:52.876Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Amazon\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 21,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo Cassa\",\n        \"data\": \"2025-07-13T14:05:55.581Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 20,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-100.00\",\n        \"causale\": \"Prelievo Cassa\",\n        \"data\": \"2025-07-13T14:04:52.679Z\",\n        \"mittente\": null,\n        \"destinatario\": \"\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 19,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"400.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-13T08:50:36.520Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 15,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-250.00\",\n        \"causale\": \"Acquisto Elettrodomestico\",\n        \"data\": \"2025-07-07T08:58:40.316Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Euronics\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 14,\n        \"tipo\": \"BONIFICO IN ENTRATA\",\n        \"importo\": \"1000.00\",\n        \"causale\": \"Rimborso spese\",\n        \"data\": \"2025-07-07T08:57:37.540Z\",\n        \"mittente\": \"Michele Bianchi\",\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 13,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"57.99\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-03T16:58:24.070Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 12,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-7.99\",\n        \"causale\": \"Rinnovo Offerta Cellullare\",\n        \"data\": \"2025-07-03T16:53:48.019Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Fastweb Spa\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 11,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-130.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-03T16:48:45.248Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 10,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-150.00\",\n        \"causale\": \"Bolletta Luce Giugno 2025\",\n        \"data\": \"2025-07-03T16:45:32.437Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Enel Energia\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 9,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-20.00\",\n        \"causale\": \"Abbonamento Prime\",\n        \"data\": \"2025-07-03T16:43:00.355Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Amazon\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 8,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"300.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-03T14:39:13.517Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 7,\n        \"tipo\": \"BONIFICO IN USCITA\",\n        \"importo\": \"-110.00\",\n        \"causale\": \"Saldo fattura n.100\",\n        \"data\": \"2025-07-02T10:38:57.830Z\",\n        \"mittente\": null,\n        \"destinatario\": \"EdilFerri SRL\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 6,\n        \"tipo\": \"BONIFICO IN ENTRATA\",\n        \"importo\": \"1200.00\",\n        \"causale\": \"Stipendio Giugno 2025\",\n        \"data\": \"2025-07-02T10:20:50.453Z\",\n        \"mittente\": \"Malfrozzi SRL\",\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 5,\n        \"tipo\": \"PAGAMENTO ELETTRONICO\",\n        \"importo\": \"-40.00\",\n        \"causale\": \"Conto Pizzeria\",\n        \"data\": \"2025-07-02T10:19:30.204Z\",\n        \"mittente\": null,\n        \"destinatario\": \"Pizzeria Bella Napoli\",\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 4,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-60.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-02T10:08:03.802Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 3,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"150.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-07-02T10:07:27.134Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 2,\n        \"tipo\": \"PRELIEVO\",\n        \"importo\": \"-40.00\",\n        \"causale\": \"Prelievo contanti\",\n        \"data\": \"2025-07-01T15:40:06.183Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    },\n    {\n        \"id\": 1,\n        \"tipo\": \"VERSAMENTO\",\n        \"importo\": \"100.00\",\n        \"causale\": \"Versamento contanti\",\n        \"data\": \"2025-06-23T16:38:42.402Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"conto\": {\n            \"id\": 1000001,\n            \"cliente\": {\n                \"id\": 1,\n                \"nome\": \"Mario\",\n                \"cognome\": \"Rossi\",\n                \"email\": \"mario.rossi@example.com\"\n            }\n        }\n    }\n]"
+						},
+						{
+							"name": "Token non valido",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:19:25 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Recupero Cliente da ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODAwMzYzLCJleHAiOjE3NTM4MDM5NjN9.7HLa-uMaqZTmP8oo54Jc3t5BPv9L9j0wrRzXC125Zd4",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/clienti/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"clienti",
+								"1"
+							]
+						},
+						"description": "Richiesta GET per la restituzione dei dati di uno specifico cliente tramite il passaggio dell'id cliente, previa verifica di validità del Bearer Token JWT\n\n> Recupero cliente con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nCliente non trovato _HTTP 404 Not Found_  \nErrore recupero del cliente _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Recupero Cliente da ID con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "335"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"14f-u5Gp2toJw4OAGl2VyR0M7UxD55U\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:41:18 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"nome\": \"Mario\",\n    \"cognome\": \"Rossi\",\n    \"dataNascita\": \"1990-05-10\",\n    \"sesso\": \"M\",\n    \"indirizzo\": \"Via Milano 11, 00100, Roma, RM\",\n    \"telefono\": \"3330011222\",\n    \"email\": \"mario.rossi@example.com\",\n    \"password\": \"$2b$10$C5lZ2K0s0i7MJjE/a/n5W.vwE1AF.aijck9PDXYLrRYPsmz1s5wd.\",\n    \"createdAt\": \"2025-06-23T16:30:42.125Z\",\n    \"updatedAt\": \"2025-07-21T15:56:05.596Z\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"1"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:34:11 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Cliente non trovato",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/30",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"30"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-PHGFMxztwqSaJbEFXx2U2i08QJs\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:41:40 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente non trovato\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Recupero Transazione da ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODA0NzM3LCJleHAiOjE3NTM4MDgzMzd9.VS4j69RmD7aU1rJDKcQd6tHqYG3DUqLdpAp-jCQfOPY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/transazioni/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"transazioni",
+								"1"
+							]
+						},
+						"description": "Richiesta GET per la restituzione dei dati di una specifica transazione tramite il passaggio dell'id transazione, previa verifica di validità del Bearer Token JWT\n\n>Recupero transazione con successo *HTTP 200 OK*\nToken non fornito *HTTP 401 Unauthorized*  \nToken non valido o scaduto *HTTP 403 Forbidden*  \nTransazione non trovata *HTTP 404 Not Found*  \nErrore recupero della transazione *HTTP 500 Internal Server Error*"
+					},
+					"response": [
+						{
+							"name": "Recupero Transazione da ID con successo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "245"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"f5-pYPqRQBDF/fC6N17W7LnghSaqYA\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 16:00:20 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"id\": 1,\n    \"contoId\": 1000001,\n    \"tipo\": \"versamento\",\n    \"importo\": \"100.00\",\n    \"causale\": \"Versamento contanti\",\n    \"data\": \"2025-06-23T16:38:42.402Z\",\n    \"mittente\": null,\n    \"destinatario\": null,\n    \"createdAt\": \"2025-06-23T16:38:42.403Z\",\n    \"updatedAt\": \"2025-06-23T16:38:42.403Z\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/1",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"1"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 15:59:26 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Transazione non trovata",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/100",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"100"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "37"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"25-xc0vIo0j1F7XF3X2gSWm6glpcAg\""
+								},
+								{
+									"key": "Date",
+									"value": "Tue, 29 Jul 2025 16:00:02 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Transazione non trovata\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Creazione Nuovo Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODYwODk3LCJleHAiOjE3NTM4NjQ0OTd9.Fsii1tSNCi989yzMEvn76Y-tShqxCYoxCVFmerU8Nz8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"nome\": \"Fabio\",\r\n  \"cognome\": \"Pascoli\",\r\n  \"dataNascita\": \"1995-10-01\",\r\n  \"sesso\": \"M\",\r\n  \"indirizzo\": \"Via Torino 4, 00100, Roma, RM\",\r\n  \"telefono\": \"3456677888\",\r\n  \"email\": \"fab.pasc@libero.it\",\r\n  \"password\": \"Pass1234\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/admin/clienti",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"clienti"
+							]
+						},
+						"description": "Richiesta POST per la registrazione di un nuovo cliente e la creazione di un conto associato con importo iniziale uguale a 0,00 da parte dell'admin, tramite il passaggio nel body di tutti i campi obbligatori (nome, cognome, dataNascita in formato YYYY-MM-DD, sesso \\[M o F\\], indirizzo \\[via, cap, comune, provincia\\], telefono \\[10 numeri\\], email (unicità obbligatoria) e password \\[min. 7 caratteri di cui almeno una maiuscola e un numero\\].\n\nLa registrazione avviene previa verifica di validità del Bearer Token JWT e validazione del body.\n\n> Registrazione completata e conto creato _HTTP 201 Created_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nEmail già registrato _HTTP 400 Bad Request_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nella registrazione _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Creazione Nuovo Cliente con successo",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Fabio\",\r\n  \"cognome\": \"Pascoli\",\r\n  \"dataNascita\": \"1995-10-01\",\r\n  \"sesso\": \"M\",\r\n  \"indirizzo\": \"Via Torino 4, 00100, Roma, RM\",\r\n  \"telefono\": \"3456677888\",\r\n  \"email\": \"fab.pasc@libero.it\",\r\n  \"password\": \"Pass1234\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "391"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"187-lV9PpMdlqfu9EKz15SD/vlSmEVA\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:41:56 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente creato con conto associato\",\n    \"cliente\": {\n        \"id\": 23,\n        \"nome\": \"Fabio\",\n        \"cognome\": \"Pascoli\",\n        \"dataNascita\": \"1995-10-01\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Torino 4, 00100, Roma, RM\",\n        \"telefono\": \"3456677888\",\n        \"email\": \"fab.pasc@libero.it\",\n        \"password\": \"$2b$10$zcBirOGmFDDATpqSNn5FJuAe74NpJf4UtNMJROGdn/mukc0JyAa42\",\n        \"updatedAt\": \"2025-07-30T07:41:56.436Z\",\n        \"createdAt\": \"2025-07-30T07:41:56.436Z\"\n    }\n}"
+						},
+						{
+							"name": "Email già registrata",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Fabio\",\r\n  \"cognome\": \"Pascoli\",\r\n  \"dataNascita\": \"1995-10-01\",\r\n  \"sesso\": \"M\",\r\n  \"indirizzo\": \"Via Torino 4, 00100, Roma, RM\",\r\n  \"telefono\": \"3456677888\",\r\n  \"email\": \"mario.rossi@example.com\",\r\n  \"password\": \"Pass1234\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "35"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"23-xzys7ggUV5W4XqjibCMPYnOftYc\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:40:20 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Email già registrata\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Fabio\",\r\n  \"cognome\": \"Pascoli\",\r\n  \"dataNascita\": \"1995-10-01\",\r\n  \"sesso\": \"M\",\r\n  \"indirizzo\": \"Via Torino 4, 00100, Roma, RM\",\r\n  \"telefono\": \"3456677888\",\r\n  \"email\": \"fab.pasc@libero.it\",\r\n  \"password\": \"Pass1234\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:37:55 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"nome\": \"Fabio\",\r\n  \"cognome\": \"Pascoli\",\r\n  \"dataNascita\": \"1995-10-01\",\r\n  \"sesso\": \"M\",\r\n  \"indirizzo\": \"Via Torino 4, 00100, Roma\",\r\n  \"telefono\": \"345667788\",\r\n  \"email\": \"fab.pasc@libero\",\r\n  \"password\": \"Pass1234\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "361"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"169-vFvr70Otaa5bjP0SoAcICC/L990\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:38:44 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"Via Torino 4, 00100, Roma\",\n            \"msg\": \"L'indirizzo non è valido\",\n            \"path\": \"indirizzo\",\n            \"location\": \"body\"\n        },\n        {\n            \"type\": \"field\",\n            \"value\": \"345667788\",\n            \"msg\": \"Il telefono deve contenere 10 numeri\",\n            \"path\": \"telefono\",\n            \"location\": \"body\"\n        },\n        {\n            \"type\": \"field\",\n            \"value\": \"fab.pasc@libero\",\n            \"msg\": \"L'email non è valida\",\n            \"path\": \"email\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Creazione Nuova Transazione",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODYwODk3LCJleHAiOjE3NTM4NjQ0OTd9.Fsii1tSNCi989yzMEvn76Y-tShqxCYoxCVFmerU8Nz8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"contoId\" : \"1000023\",\r\n    \"tipo\" : \"versamento\",\r\n    \"importo\" : \"200.00\",\r\n    \"causale\" : \"Versamento\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/admin/transazioni",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"transazioni"
+							]
+						},
+						"description": "Richiesta POST per la creazione di una nuova transazione sul conto del cliente da parte dell'admin tramite il passaggio nel body dei campi obbligatori (id del conto del cliente, tipo \\[versamento, prelievo, bonifico in entrata, bonifico in uscita, pagamento elettronico\\],importo e casuale.\n\nIn caso di tipo bonifico in entrata, è richiesto anche il campo mittente, mentre in caso di tipo bonifico in uscita o pagamento elettronico, è richiesto anche il campo destinatario.\n\nInoltre non viene permessa la creazione della transazione se comporta saldo del conto negativo.\n\nLa creazione della transazione avviene previa verifica della validità del Bearer Token JWT e validazione del body.\n\n> Registrazione transazione con successo _HTTP 201 Created_  \nSaldo insufficente _HTTP 400 Bad Request_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nConto non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nella creazione transazione _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Creazione Nuova Transazione con successo",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"contoId\" : \"1000023\",\r\n    \"tipo\" : \"versamento\",\r\n    \"importo\" : \"200.00\",\r\n    \"causale\" : \"Versamento\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "284"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"11c-xR99sD9zYU8UOOdRzcTNlopzF6s\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:49:36 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Transazione creata\",\n    \"transazione\": {\n        \"id\": 58,\n        \"contoId\": 1000023,\n        \"tipo\": \"versamento\",\n        \"importo\": \"200.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-30T07:49:36.854Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"updatedAt\": \"2025-07-30T07:49:36.855Z\",\n        \"createdAt\": \"2025-07-30T07:49:36.855Z\"\n    }\n}"
+						},
+						{
+							"name": "Saldo insufficente",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"contoId\" : \"1000023\",\r\n    \"tipo\" : \"prelievo\",\r\n    \"importo\" : \"200.00\",\r\n    \"causale\" : \"Prelievo\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-F+9FNKcltLl5eyyVfQIjfUFR0Vo\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:48:01 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Saldo insufficiente\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"contoId\" : \"1000023\",\r\n    \"tipo\" : \"prelievo\",\r\n    \"importo\" : \"200.00\",\r\n    \"causale\" : \"Prelievo\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:47:01 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Conto non trovato",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"contoId\" : \"1000025\",\r\n    \"tipo\" : \"prelievo\",\r\n    \"importo\" : \"200.00\",\r\n    \"causale\" : \"Prelievo\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "31"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"1f-flAKwpHAtY+UpCMq/L26cGPClck\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:47:42 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Conto non trovato\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"contoId\" : \"1000023\",\r\n    \"tipo\" : \"versa\",\r\n    \"importo\" : \"200.00\",\r\n    \"causale\" : \"Versamento\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "123"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"7b-jQiG5SWR9ixgPO3qpFrCZP2zXaI\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:49:07 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"versa\",\n            \"msg\": \"Il tipo di transazione non è valido\",\n            \"path\": \"tipo\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Modifica Info Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODYwODk3LCJleHAiOjE3NTM4NjQ0OTd9.Fsii1tSNCi989yzMEvn76Y-tShqxCYoxCVFmerU8Nz8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"indirizzo\": \"Via Torino 6, 00100, Roma, RM\",\r\n  \"telefono\" : \"3456677999\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/admin/clienti/23",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"clienti",
+								"23"
+							]
+						},
+						"description": "Richiesta PUT per la modifica dei dati anagrafici del cliente da parte dell'admin, passando id cliente per la verifica di presenza e tramite passaggio nel body dei campi da modificare esclusi email e password.  \nLa modifica avviene previa verifica della validità del Bearer Token JWT e validazione del body.\n\n> Modifica info cliente con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nCliente non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nell'aggiornamento info cliente _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Modifica Info Cliente con successo",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"indirizzo\": \"Via Torino 6, 00100, Roma, RM\",\r\n  \"telefono\" : \"3456677999\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/23",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"23"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "375"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"177-VTA6rAULEBJr2WZvH4uxCnxMxOo\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:56:20 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente aggiornato\",\n    \"cliente\": {\n        \"id\": 23,\n        \"nome\": \"Fabio\",\n        \"cognome\": \"Pascoli\",\n        \"dataNascita\": \"1995-10-01\",\n        \"sesso\": \"M\",\n        \"indirizzo\": \"Via Torino 6, 00100, Roma, RM\",\n        \"telefono\": \"3456677999\",\n        \"email\": \"fab.pasc@libero.it\",\n        \"password\": \"$2b$10$zcBirOGmFDDATpqSNn5FJuAe74NpJf4UtNMJROGdn/mukc0JyAa42\",\n        \"createdAt\": \"2025-07-30T07:41:56.436Z\",\n        \"updatedAt\": \"2025-07-30T07:56:20.900Z\"\n    }\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"indirizzo\": \"Via Torino 6, 00100, Roma, RM\",\r\n  \"telefono\" : \"3456677999\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/23",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"23"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:53:44 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Cliente non trovato",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"indirizzo\": \"Via Torino 6, 00100, Roma, RM\",\r\n  \"telefono\" : \"3456677999\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/25",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"25"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-PHGFMxztwqSaJbEFXx2U2i08QJs\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:55:16 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente non trovato\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"indirizzo\": \"Via Torino 6, 0010, Roma, RM\",\r\n  \"telefono\" : \"345667799\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/23",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"23"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "257"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"101-uM1OiNjXIWd35f6oUqokaE0laA0\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 07:55:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"Via Torino 6, 0010, Roma, RM\",\n            \"msg\": \"L'indirizzo non è valido\",\n            \"path\": \"indirizzo\",\n            \"location\": \"body\"\n        },\n        {\n            \"type\": \"field\",\n            \"value\": \"345667799\",\n            \"msg\": \"Il telefono deve contenere 10 numeri\",\n            \"path\": \"telefono\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Modifica Transazione",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODYwODk3LCJleHAiOjE3NTM4NjQ0OTd9.Fsii1tSNCi989yzMEvn76Y-tShqxCYoxCVFmerU8Nz8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"importo\" : \"5000.00\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3001/api/admin/transazioni/48",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"transazioni",
+								"48"
+							]
+						},
+						"description": "Richiesta PUT per la modifica di una transazione da parte dell'admin con conseguente variazione del saldo del conto del cliente se viene modificato l'importo, passando id transazione per la verifica di presenza e tramite passaggio nel body dei campi da modificare escluso il tipo che rimane invariato.\nLa modifica non avviene se la modifica dell'importo comporta il saldo del conto negativo.\nLa modifica avviene previa verifica della validità del Bearer Token JWT e validazione del body.\n\n> Modifica transazione con successo _HTTP 200 OK_  \nSaldo insufficente *HTTP 400 Bad Request*\nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nTransazione non trovato _HTTP 404 Not Found_  \nValidazione input fallita _HTTP 422 Unprocessable Entity_  \nErrore nell'aggiornamento della transazione _HTTP 500 Internal Sever Error_"
+					},
+					"response": [
+						{
+							"name": "Modifica Transazione con successo",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"importo\" : \"500.00\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/58",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"58"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "288"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"120-FOwIkJM0n2TmUBUPHDhGoOhSxHA\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:07:55 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Transazione aggiornata\",\n    \"transazione\": {\n        \"id\": 58,\n        \"contoId\": 1000023,\n        \"tipo\": \"versamento\",\n        \"importo\": \"500.00\",\n        \"causale\": \"Versamento\",\n        \"data\": \"2025-07-30T07:49:36.854Z\",\n        \"mittente\": null,\n        \"destinatario\": null,\n        \"createdAt\": \"2025-07-30T07:49:36.855Z\",\n        \"updatedAt\": \"2025-07-30T08:07:55.393Z\"\n    }\n}"
+						},
+						{
+							"name": "Saldo insufficiente",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"importo\" : \"5000.00\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/48",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"48"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-F+9FNKcltLl5eyyVfQIjfUFR0Vo\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:22:10 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Saldo insufficiente\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"importo\" : \"500.00\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/58",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"58"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:02:58 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Transazione non trovata",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"importo\" : \"500.00\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/60",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"60"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "37"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"25-xc0vIo0j1F7XF3X2gSWm6glpcAg\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:04:40 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Transazione non trovata\"\n}"
+						},
+						{
+							"name": "Validazione input fallita",
+							"originalRequest": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"importo\" : \"dd\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3001/api/admin/transazioni/58",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"transazioni",
+										"58"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "147"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"93-5ri+v1t2kI3NMS/locBeiJax/us\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:07:21 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"errors\": [\n        {\n            \"type\": \"field\",\n            \"value\": \"dd\",\n            \"msg\": \"L'importo deve essere un numero decimale con 2 cifre decimali\",\n            \"path\": \"importo\",\n            \"location\": \"body\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Eliminazione Cliente",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzUzODYwODk3LCJleHAiOjE3NTM4NjQ0OTd9.Fsii1tSNCi989yzMEvn76Y-tShqxCYoxCVFmerU8Nz8",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3001/api/admin/clienti/22",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3001",
+							"path": [
+								"api",
+								"admin",
+								"clienti",
+								"22"
+							]
+						},
+						"description": "Richiesta DELETE per la cancellazione di un cliente e conto associato da parte dell'admin passando l'id cliente per la verifica di presenza, previa verifica di validità del Bearer Token JWT.\n\n> Eliminazione del cliente con successo _HTTP 200 OK_  \nToken non fornito _HTTP 401 Unauthorized_  \nToken non valido o scaduto _HTTP 403 Forbidden_  \nCliente non trovato _HTTP 404 Not Found_  \nErrore nell'eliminazione cliente _HTTP 500 Internal Server Error_"
+					},
+					"response": [
+						{
+							"name": "Eliminazione Cliente con successo",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/22",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"22"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "49"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"31-aTK+IuGcoU3TqSV/IseAFyjaA2w\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:30:42 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente e conto associato eliminati\"\n}"
+						},
+						{
+							"name": "Token non valido o scaduto",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/35",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"35"
+									]
+								}
+							},
+							"status": "Forbidden",
+							"code": 403,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "40"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"28-tVvjezt9qDpmJBNWvCx+A3TYkcw\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:30:16 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Token non valido o scaduto\"\n}"
+						},
+						{
+							"name": "Cliente non trovato",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:3001/api/admin/clienti/35",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3001",
+									"path": [
+										"api",
+										"admin",
+										"clienti",
+										"35"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "X-Powered-By",
+									"value": "Express"
+								},
+								{
+									"key": "Access-Control-Allow-Origin",
+									"value": "*"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json; charset=utf-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "33"
+								},
+								{
+									"key": "ETag",
+									"value": "W/\"21-PHGFMxztwqSaJbEFXx2U2i08QJs\""
+								},
+								{
+									"key": "Date",
+									"value": "Wed, 30 Jul 2025 08:29:49 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=5"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Cliente non trovato\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoint API per la gestione delle operazioni lato admin"
+		}
+	]
+}
